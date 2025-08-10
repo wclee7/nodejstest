@@ -8,6 +8,8 @@ const port = process.env.PORT || 8000;
 var bodyParser = require('body-parser');
 require('dotenv').config();
 var session = require('express-session');
+const bcrypt = require('bcrypt');
+const saltRounds = 10;
 
 
 app.set('view engine', 'ejs');
@@ -132,26 +134,75 @@ app.get('/login', (req, res) => {
     res.render('login');    // 
 });
 
+app.get('/register', (req, res) => {
+    res.render('register');
+});
+
+app.post('/registerProc', (req, res) => {
+    const { user_id, user_pw, name, phone, email } = req.body;
+
+    // Check if user already exists
+    var checkUserSql = "SELECT * FROM admin WHERE user_id = ?";
+    connection.query(checkUserSql, [user_id], (err, result) => {
+        if (err) {
+            console.log(err);
+            return res.status(500).send('Internal Server Error');
+        }
+
+        if (result.length > 0) {
+            return res.send("<script> alert('User already exists.'); location.href = '/register'</script>");
+        }
+
+        // Hash password
+        bcrypt.hash(user_pw, saltRounds, (err, hash) => {
+            if (err) {
+                console.log(err);
+                return res.status(500).send('Error hashing password');
+            }
+
+            var insertUserSql = "INSERT INTO admin (user_id, user_pw, name, phone, email, regdate) VALUES (?, ?, ?, ?, ?, now())";
+            connection.query(insertUserSql, [user_id, hash, name, phone, email], (err, result) => {
+                if (err) {
+                    console.log(err);
+                    return res.status(500).send('Error registering user');
+                }
+                res.send("<script> alert('Registration successful!'); location.href = '/login'</script>");
+            });
+        });
+    });
+});
+
 
 app.post('/loginProc', (req, res) => {
     const user_id = req.body.user_id;
     const user_pw = req.body.user_pw;
     
-    var sql = "SELECT * FROM admin WHERE user_id = ? AND user_pw = ?";
+    var sql = "SELECT * FROM admin WHERE user_id = ?";
 
-    connection.query(sql, [user_id, user_pw], (err, result) => {
+    connection.query(sql, [user_id], (err, result) => {
         if(err){
             console.log(err);
-        }else{
-            console.log('로그인완료! result:'+result);
-            if (result.length > 0) {
-                req.session.admin = result[0];
-                res.send("<script> alert('로그인 성공!'); location.href = '/'</script>");
-            } else {
-                res.send("<script> alert('로그인 실패!'); location.href = '/login'</script>");
-            } 
+            return res.status(500).send('Internal Server Error');
         }
-    })
+
+        if (result.length > 0) {
+            bcrypt.compare(user_pw, result[0].user_pw, (err, isMatch) => {
+                if (err) {
+                    console.log(err);
+                    return res.status(500).send('Error comparing passwords');
+                }
+
+                if (isMatch) {
+                    req.session.admin = result[0];
+                    res.send("<script> alert('로그인 성공!'); location.href = '/'</script>");
+                } else {
+                    res.send("<script> alert('로그인 실패!'); location.href = '/login'</script>");
+                }
+            });
+        } else {
+            res.send("<script> alert('로그인 실패!'); location.href = '/login'</script>");
+        } 
+    });
 });
 
 app.get('/logout', (req, res) => {
