@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문의하기</title>
+</head>
+<body>
+    <%- include('header') %>
+    <form action="/contactProc" method="post">
+        <ul>
+        <h1>문의하기</h1>
+        <li>이름 :  <input type="text" name="name" required></li>
+        <li>연락처 : <input type="text" name="phone" required></li>
+        <li>메일 : <input type="text" name="email" required></li>
+        <li>메세지 : <textarea name="message" cols="50" rows="10"></textarea></li>
+        <input type="submit" value="보내기">
+        </ul>
+    </form>
+    <img src="/img/hearts640.jpg" alt="배경 이미지">
+    <%- include('footer') %>
+</body>
+</html>

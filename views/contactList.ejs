@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문의 LIST</title>
+</head>
+<body>
+    <%- include('header') %>
+    <h1>문의 LIST</h1>
+    <table border=1>
+        <tr>
+            <th>no.</th>
+            <th>name</th>
+            <th>phone</th>
+            <th>email</th>
+            <th>message</th>
+            <th>작성일</th>
+            <th>DEL</th>
+        </tr>
+        <% list.forEach(function(item, index){ %>
+            <tr>
+                <td><%= item.idx %></td>
+                <td><%= item.name %></td>
+                <td><%= item.phone %></td>
+                <td><%= item.email %></td>
+                <td><%- item.message.replace(/\n/g, '<br>') %></td>
+                <td><%= item.regdate %></td>
+                <td><a href="/contactDelete?idx=<%= item.idx %>" onclick="return confirm('정말 삭제하시겠습니까?')">DEL</a></td>
+            </tr>
+        <% }) %>
+    </table>
+    <%- include('footer') %>
+</body>
+</html>

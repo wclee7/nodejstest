@@ -1,0 +1,57 @@
+console.log('hello world');
+
+const express = require('express');
+var cors = require('cors');
+const app = express();
+// app.use(cors());
+
+
+app.get('/', (req, res) => {
+    res.send('Hello World!');
+});
+
+
+app.get('/dog', (req, res) => {
+    // res.send('멍멍');
+    res.send({ 'sound':'멍멍'});
+});
+
+app.get('/cat', (req, res) => {
+    // res.send('야옹야옹');
+    res.send({ 'sound':'야옹'});
+
+});
+
+app.get('/paramtest/:id', (req, res) => {
+    console.log(req.params.id);
+    console.log(req.params);
+    res.send({ 'param':req.params.id});
+});
+
+app.get('/querytest/:id', (req, res) => {
+    const p = req.params;
+    console.log(p);
+    const q = req.query; 
+    console.log(q) 
+    res.send(q);
+});
+
+
+app.get('/sound/:name', (req, res) => {
+    const { name } = req.params;
+    console.log(name);
+    if(name == 'dog'){
+        res.send({ 'sound':'멍멍'});
+    }else if(name == 'cat'){
+        res.send({ 'sound':'야옹'});
+    }else if(name == 'pig'){
+        res.send({ 'sound':'꿀꿀'});
+    }else{
+        res.send({ 'sound':'알수없음'});
+    }
+}); 
+
+app.listen(8000, () => {
+    console.log('Example app listening on port 8000!');
+});
+// app.listen(8000);

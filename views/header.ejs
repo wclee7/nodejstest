@@ -1,0 +1,17 @@
+<header>
+        <nav>
+            <a href="/">Home</a> |
+            <a href="/profile">Profile</a> |
+            <a href="/contact">Contact</a> | 
+            <a href="/contactList">Contact List</a> | 
+            <!-- <a href="/login">LogIn</a>   -->
+            <% if(user_id){ %>
+                <%= user_id %>님 로그인 중 |<a href="/logout">LogOut</a>    
+            <% } else { %>
+                <a href="/login">LogIn</a>      
+            <% } %>
+            
+            
+        </nav>
+        <hr>
+    </header>

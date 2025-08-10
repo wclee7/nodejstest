@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인</title>
+</head>
+<body>
+    <%- include('header') %>
+    <form action="/loginProc" method="post">
+        <ul>
+        <h1>어드민 로그인</h1>
+        <li>ID :  <input type="text" name="user_id" required></li>
+        <li>PW : <input type="password" name="user_pw" required></li>
+        <input type="submit" value="로그인">
+        </ul>
+    </form>
+    <img src="/img/hearts640.jpg" alt="배경 이미지">
+    <%- include('footer') %>
+</body>
+</html>
